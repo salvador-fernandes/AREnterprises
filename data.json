@@ -1,0 +1,488 @@
+{
+  "shop": {
+    "name": "AR Enterprises",
+    "tagline": "Required document checklists for certificates, identity cards, utility connections, corrections, RTO work, and welfare applications.",
+    "hours": "Monday – Saturday, 9:30 AM – 6:30 PM",
+    "notice": "Documents can be shared in clear digital format (scan or photo of the original) or brought in person."
+  },
+  "categories": [
+    {
+      "id": "identity-certificates",
+      "title": "Identity & Certificates",
+      "description": "Residence, caste, domicile, EWS, Aadhaar, PAN, Voter ID, passport, marriage, and police clearance services.",
+      "services": [
+        {
+          "id": "residence-certificate",
+          "title": "Residence Certificate",
+          "documents": [
+            "Photograph – 01",
+            "Birth Certificate / PAN Card",
+            "School Leaving Certificate",
+            "School Bonafide Certificate (from LKG to Final Class)",
+            "All Passing Certificates",
+            "Old Residence Certificate (if available)",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Work Experience Certificate (if any)",
+            "House Tax Receipt / Electricity Bill / Ration Card",
+            "Marriage Certificate (if married)",
+            "Self-Declaration",
+            "Parents' or Husband's Documents (Aadhaar Card / Voter ID Card / PAN Card / Old Residence Certificate)",
+            "Mobile Number and Email Address",
+            "Ration Card / LPG Gas Book",
+            "No Objection Certificate (if rented)"
+          ]
+        },
+        {
+          "id": "employment-card",
+          "title": "Employment Card",
+          "documents": [
+            "15 Years Residence Certificate",
+            "Education Certificates / Experience Certificate",
+            "Photograph – 01",
+            "Aadhaar Card / Voter ID Card",
+            "Address Proof",
+            "Mobile Number and Email Address"
+          ]
+        },
+        {
+          "id": "caste-certificate",
+          "title": "Caste Certificate",
+          "documents": [
+            "Photograph – 01",
+            "Birth Certificate",
+            "School Leaving Certificate",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Ration Card / Electricity Bill / House Tax Receipt",
+            "Income Certificate (Last 3 Years)",
+            "1968 Proof",
+            "Samaj Certificate",
+            "Father's or Uncle's Other Backward Class (OBC) Certificate",
+            "15 Years Residence Certificate of Applicant",
+            "Father's Birth Certificate",
+            "Other Backward Class (OBC) / Scheduled Caste (SC) Self-Declaration",
+            "Mobile Number and Email Address"
+          ]
+        },
+        {
+          "id": "voter-id-card",
+          "title": "Voter ID Card",
+          "documents": [
+            "Birth Certificate / School Leaving Certificate / PAN Card / Passport",
+            "Photograph – 01",
+            "Electricity Bill / House Tax Receipt",
+            "No Objection Certificate (if rented)",
+            "Bank Passbook / Life Insurance Corporation Policy / Ration Card",
+            "Parents' Documents (Birth Certificate / School Leaving Certificate / Passport)",
+            "Family Member's, Relative's, or Nearest Voter ID Card"
+          ]
+        },
+        {
+          "id": "pan-card-form-correction",
+          "title": "Permanent Account Number (PAN) Card – Form 49A or Correction Form",
+          "documents": [
+            "Photographs – 03",
+            "Aadhaar Card (with full Date of Birth)",
+            "Identity Proof or Birth Certificate",
+            "Old PAN Card (for correction)",
+            "Email Address and Mobile Number"
+          ]
+        },
+        {
+          "id": "pan-aadhaar-linking",
+          "title": "PAN Card Linking to Aadhaar",
+          "documents": [
+            "Aadhaar Card",
+            "PAN Card"
+          ]
+        },
+        {
+          "id": "aadhaar-card",
+          "title": "Aadhaar Card",
+          "documents": [
+            "Address Update",
+            "Name Correction"
+          ]
+        },
+        {
+          "id": "passport",
+          "title": "Passport",
+          "documents": [
+            "Birth Certificate / School Leaving Certificate",
+            "Aadhaar Card / Voter ID Card / PAN Card / Bank Passbook",
+            "Photograph",
+            "Old Passport Copy (if renewal or lost)",
+            "Secondary School Certificate (SSC) / Higher Secondary School Certificate (HSSC) / Graduation Certificate (for Emigration Check Not Required status)",
+            "Mobile Number and Email Address"
+          ]
+        },
+        {
+          "id": "marriage-registration",
+          "title": "Marriage Registration",
+          "documents": [
+            "Groom: 01 Photograph, Aadhaar Card, Residence Certificate (6 Months), and Birth Certificate",
+            "Bride: 01 Photograph, Aadhaar Card, Residence Certificate (6 Months) or Affidavit, and Birth Certificate",
+            "Witnesses – 03 People (no family members or relatives)"
+          ]
+        },
+        {
+          "id": "goa-police-clearance-certificate",
+          "title": "Goa Police Clearance Certificate",
+          "documents": [
+            "Aadhaar Card",
+            "Voter ID Card",
+            "PAN Card",
+            "Driving Licence",
+            "Photograph – 01",
+            "Mobile Number and Email Address"
+          ]
+        },
+        {
+          "id": "e-shram-card",
+          "title": "E-Shram Card",
+          "documents": [
+            "Aadhaar Card",
+            "Bank Passbook",
+            "Nominee's Aadhaar Card",
+            "Rs. 100/- for Card"
+          ]
+        },
+        {
+          "id": "senior-citizen-card",
+          "title": "Senior Citizen Card",
+          "documents": [
+            "Aadhaar Card",
+            "Voter ID Card",
+            "Photographs – 02",
+            "Identity Proof with Full Date of Birth",
+            "Blood Group and Contact Number",
+            "15 Years Residence Certificate"
+          ]
+        },
+        {
+          "id": "domicile-certificate",
+          "title": "Domicile Certificate",
+          "documents": [
+            "Affidavit on Rs. 100/- Stamp Paper (Mandatory)",
+            "Age Proof (Mandatory)",
+            "Annexure 'X' (Mandatory)",
+            "Birth Certificate (Mandatory)",
+            "Educational Qualification Proof (Mandatory)",
+            "Identity Proof such as Aadhaar Card, Voter ID Card, PAN Card, Driving Licence, Pension Payment Order, Passport, Social Security Card, Bank Passbook, or Identity Card issued by Government / Local Authority / Company / School / Institution (Self-attested – any one mandatory)",
+            "Photograph (Mandatory)",
+            "Residence Certificate (Mandatory)",
+            "Residence Proof (Mandatory)"
+          ]
+        },
+        {
+          "id": "ews-certificate",
+          "title": "Economically Weaker Section (EWS) Certificate",
+          "documents": [
+            "Self-Declaration of Applicant (Conditional when purpose is Mediclaim, Griha Aadhaar Scheme, or Construction / Repair of Toilet – self-attested)",
+            "Photograph of Applicant (Mandatory)",
+            "Age Proof: Birth Certificate, Passing Certificate, Passport Copy, PAN Card, or Aadhaar Card (Minimum 1 document required – self-attested)",
+            "Identity Proof: Aadhaar Card, Voter ID Card, PAN Card, Driving Licence, Passport Copy, Bank Passbook, Identity Card issued by Government / Local Authority / Company / School / Institution, Social Security Card, or Pension Payment Order (Minimum 1 document required – self-attested)",
+            "Residence Proof: School Leaving Certificate, School Certificate for each period, LPG Connection, Latest House Tax Receipt / other ownership or lease documents, Latest Bonafide Certificate, Water Connection, Experience Certificate from a company registered under the Companies Act, or Residence Certificate (Minimum 1 document required – self-attested)",
+            "Marriage Certificate (Mandatory for married, divorced, or widowed woman – self-attested)",
+            "Additional Document (Non-mandatory – self-attested)",
+            "Medical Certificate from Hospital (Conditional when purpose is Mediclaim – self-attested)",
+            "Certificate of Income / Salary (Conditional when purpose is Griha Aadhaar Scheme – self-attested)",
+            "Affidavit on a Stamp Paper (Conditional when purpose is Economically Weaker Section)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "welfare-pensions",
+      "title": "Welfare & Pensions",
+      "description": "Griha Aadhaar, DDSSY health cover, Ration Card, Ladli Laxmi, and social security pension schemes.",
+      "services": [
+        {
+          "id": "griha-aadhaar-scheme",
+          "title": "Griha Aadhaar Scheme",
+          "documents": [
+            "Birth Certificate of Applicant",
+            "Marriage Certificate of the Applicant",
+            "Residence Certificate of the Applicant (showing 15 years of residence in Goa)",
+            "Husband's Birth Certificate (in case the applicant is born outside Goa)",
+            "Husband's Residence Certificate (showing 15 years of residence in Goa, in case the applicant is born outside Goa)",
+            "Child's Birth Certificate (in case the applicant is a widow and availing benefit from Directorate of Social Welfare / Social Security Scheme)",
+            "Child's Life Certificate (in case the applicant is a widow and availing benefit from Directorate of Social Welfare / Social Security Scheme)",
+            "Voter ID Card / Aadhaar Card",
+            "Income Certificate",
+            "Savings Bank Account Details",
+            "Applicant Photograph and Signature",
+            "Self-Declaration of Occupation and Income",
+            "Verification Report (signed by any Gazetted Officer, Member of Legislative Assembly, or Member of Parliament)"
+          ]
+        },
+        {
+          "id": "ddssy-scheme",
+          "title": "Deen Dayal Swasthya Seva Yojana (DDSSY)",
+          "documents": [
+            "Aadhaar Card",
+            "Residence Proof of More Than 5 Years (Voter ID Card / Driving Licence / Passport / Residence Certificate)",
+            "Ration Card",
+            "Family Documents (Marriage Certificate / Aadhaar Card / Children's Birth Certificates)",
+            "Mobile Number / Email Address"
+          ]
+        },
+        {
+          "id": "ration-card",
+          "title": "Ration Card",
+          "documents": [
+            "Bank Passbook",
+            "LPG Gas Book",
+            "Ration Shop Details",
+            "Photograph – 01 and Joint Family Photograph",
+            "Birth Certificate / School Leaving Certificate / Affidavit",
+            "Address Proof (House Tax Receipt / Electricity Bill)",
+            "Aadhaar Card / Birth Certificate",
+            "Marriage Certificate",
+            "Children's Documents (Aadhaar Card / Birth Certificate / School Leaving Certificate)"
+          ]
+        },
+        {
+          "id": "ladli-laxmi-scheme",
+          "title": "Ladli Laxmi Scheme",
+          "documents": [
+            "Birth Certificate",
+            "School Leaving Certificate or Bonafide Certificate",
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Residence Certificate",
+            "Rs. 1/- Revenue Stamp – 01",
+            "Photographs – 03",
+            "If Married – Invitation Card",
+            "If Married – Civil Marriage Registration Certificate",
+            "Parents' Documents",
+            "If Goan – Residence Certificate (15 Years)",
+            "If Non-Goan – Residence Certificate (25 Years)",
+            "Income Certificate (less than Rs. 3 Lakhs)"
+          ]
+        },
+        {
+          "id": "senior-citizen-pension",
+          "title": "Senior Citizen Pension",
+          "documents": [
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Bank Passbook with MICR and IFSC Codes (Single Account)",
+            "Birth Certificate / PAN Card / Passport / School Leaving Certificate",
+            "Photographs – 02",
+            "Income Certificate (Rs. 24,000/-) or Rs. 100/- Stamp Paper"
+          ]
+        },
+        {
+          "id": "widow-pension",
+          "title": "Widow Pension",
+          "documents": [
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Bank Passbook with MICR and IFSC Codes (Single Account)",
+            "Marriage Certificate or Child's Birth Certificate",
+            "Photographs – 02",
+            "Residence Certificate (15 Years)",
+            "Income Certificate (Rs. 24,000/-) or Rs. 100/- Stamp Paper",
+            "Husband's Death Certificate"
+          ]
+        },
+        {
+          "id": "pension-unmarried",
+          "title": "Pension – Unmarried (50 Years and Above)",
+          "documents": [
+            "Directorate of Social Welfare / Social Security Application Form",
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Bank Passbook (Single Account)",
+            "Photographs – 02",
+            "Birth Certificate",
+            "Income Certificate (Rs. 24,000/-) or Rs. 100/- Stamp Paper",
+            "Residence Certificate (15 Years)",
+            "Unmarried Affidavit on Rs. 100/- Stamp Paper"
+          ]
+        },
+        {
+          "id": "disabled-pension-minor",
+          "title": "Disabled Pension (Minor)",
+          "documents": [
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Photographs – 02 (including 01 Photograph of Parent)",
+            "Applicant's Bank Passbook with MICR and IFSC Codes (Joint Account)",
+            "Government Disability Certificate",
+            "Birth Certificate"
+          ]
+        },
+        {
+          "id": "legal-guardian-mentally-ill",
+          "title": "Legal Guardian for Mentally Ill",
+          "documents": [
+            "Utilization Affidavit (for minors) on Rs. 100/- Stamp Paper",
+            "Income Certificate (Rs. 24,000/-) or Rs. 100/- Stamp Paper"
+          ]
+        },
+        {
+          "id": "dss-pension-transfer",
+          "title": "Directorate of Social Welfare / Social Security Pension Transfer",
+          "documents": [
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Bank Passbook (Single Account)",
+            "Marriage Certificate or Child's Birth Certificate",
+            "Birth Certificate / PAN Card / Passport / School Leaving Certificate",
+            "Photographs – 02",
+            "Government Disability Certificate"
+          ],
+          "subSections": [
+            {
+              "title": "Husband's Documents",
+              "documents": [
+                "Photograph – 01",
+                "Bank Passbook Submitted for Directorate of Social Welfare Scheme",
+                "Scheme Sanction Number",
+                "Death Certificate",
+                "Mobile Number / Email Address"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-property",
+      "title": "Business & Property",
+      "description": "MSME Udyam, GST registration, encumbrance certificates, fire safety, and health clearances.",
+      "services": [
+        {
+          "id": "msme-udyam-registration",
+          "title": "Micro, Small and Medium Enterprises (MSME) / Udyam Registration",
+          "documents": [
+            "Aadhaar Card",
+            "PAN Card",
+            "Business Name and Description",
+            "Mobile Number and Email Address",
+            "Bank Details",
+            "Business and Office Address"
+          ]
+        },
+        {
+          "id": "gst-registration",
+          "title": "Goods and Services Tax (GST) Registration",
+          "documents": [
+            "PAN Card / Aadhaar Card",
+            "Bank Statement / Cancelled Cheque",
+            "Passport-size Photograph",
+            "Trade Name and Product & Service Description",
+            "Lease Agreement (if office is rented)",
+            "No Objection Certificate from the Landlord",
+            "Electricity Bill / Utility Bill",
+            "Property Papers (if owned) with Electricity Bills"
+          ]
+        },
+        {
+          "id": "nil-encumbrance-certificate",
+          "title": "Nil Encumbrance Certificate",
+          "documents": [
+            "Identity Proof",
+            "Sale Deed / Property Card / Form D / Survey Plan / Form I & XIV",
+            "Mobile Number and Email Address"
+          ]
+        },
+        {
+          "id": "fire-and-emergency",
+          "title": "Fire and Emergency Services",
+          "documents": [
+            "Architectural Plan of the Proposed Building consisting of Site Plan (if applicable)",
+            "Architectural Plan of the Proposed Building consisting of Elevation Plan (if applicable)",
+            "Architectural Plan of the Proposed Building consisting of Section Plan (if applicable)",
+            "Architectural Plan of the Proposed Building consisting of All Floor Plans (if applicable)",
+            "Fire Protection Plan of the Building showing Active and Passive Fire Protection Measures Proposed to be Incorporated (if applicable)",
+            "No Objection Certificate from Local Authority / Panchayat (if applicable)",
+            "Ownership Document (document to establish right over the property)",
+            "Compliance Report to Shortcomings"
+          ]
+        },
+        {
+          "id": "health-noc",
+          "title": "Health No Objection Certificate",
+          "documents": [],
+          "note": "Required documents depend on the property or business type. Please contact AR Enterprises directly for the exact checklist."
+        }
+      ]
+    },
+    {
+      "id": "utilities-rto-insurance",
+      "title": "Utilities, RTO & Insurance",
+      "description": "Electricity, water, and sewerage connections, Regional Transport Office services, and insurance policies.",
+      "services": [
+        {
+          "id": "electricity-connection",
+          "title": "Electricity Connection",
+          "documents": [
+            "Ration Card",
+            "Voter ID Card",
+            "Aadhaar Card",
+            "Rs. 100/- Stamp Paper",
+            "Nearest Electricity Bill",
+            "01 File and 02-Point Test Report on the Form"
+          ]
+        },
+        {
+          "id": "water-connection",
+          "title": "Water Connection",
+          "documents": [
+            "Application Form from Department",
+            "Income Certificate",
+            "Ration Card",
+            "Aadhaar Card",
+            "Voter ID Card",
+            "Nearest Water Bill",
+            "Rs. 100/- Stamp Paper",
+            "Rs. 2/- Special Adhesive Stamp / Demand Draft of Rs. 50/-"
+          ]
+        },
+        {
+          "id": "sewerage-connection",
+          "title": "Sewerage Connection",
+          "documents": [
+            "Application Form from Department",
+            "01 File",
+            "Ration Card",
+            "Aadhaar Card",
+            "Voter ID Card",
+            "House Tax Receipt",
+            "Recent Water Bill"
+          ]
+        },
+        {
+          "id": "rto-services",
+          "title": "Regional Transport Office (RTO) Services",
+          "documents": [
+            "Permit",
+            "Driving Licence Renewal",
+            "Learner's Licence",
+            "Authorization",
+            "Transfer / Temporary Permit (TP)",
+            "Mobile Number Update",
+            "Name Correction on Licence",
+            "Challan Payment"
+          ]
+        },
+        {
+          "id": "all-types-of-insurance",
+          "title": "All Types of Insurance",
+          "documents": [],
+          "note": "Available for vehicle, health, life, and general insurance policies. Please contact AR Enterprises with your existing policy or identity documents."
+        }
+      ]
+    }
+  ]
+}

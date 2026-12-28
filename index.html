@@ -6,15 +6,16 @@
     <title>AR Enterprises — Document Checklist &amp; Application Services</title>
     <meta
       name="description"
-      content="Required document checklists for certificates, identity cards, utility connections, and welfare schemes at AR Enterprises."
+      content="Required document checklists for certificates, identity cards, utility connections, RTO services, and welfare schemes at AR Enterprises."
     />
     <meta property="og:title" content="AR Enterprises — Document Checklist &amp; Application Services" />
     <meta
       property="og:description"
-      content="Required document checklists for certificates, identity cards, utility connections, and welfare schemes."
+      content="Required document checklists for certificates, identity cards, utility connections, RTO services, and welfare schemes."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link id="favicon" rel="icon" type="image/svg+xml" href="" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,25 +35,35 @@
 
     <style>
       :root {
-        --bs-primary: #1d4ed8;
-        --bs-primary-rgb: 29, 78, 216;
-        --bs-link-color: #1d4ed8;
-        --bs-link-hover-color: #1e40af;
-        --bs-body-bg: #f8fafc;
-        --bs-body-color: #0f172a;
-        --bs-secondary-color: #475569;
-        --bs-border-color: #e2e8f0;
+        /* Brand palette sampled directly from the AR Enterprises logo (#a27f6b) */
+        --brand: #a27f6b;
+        --brand-rgb: 162, 127, 107;
+        --brand-dark: #7d5d4c;
+        --brand-hover: #694d3f;
+        --brand-soft: #f3ece7;
+        --brand-border-active: rgba(162, 127, 107, 0.55);
+
+        --bs-primary: #7d5d4c;
+        --bs-primary-rgb: 125, 93, 76;
+        --bs-link-color: #7d5d4c;
+        --bs-link-hover-color: #694d3f;
+        --bs-body-bg: #faf8f6;
+        --bs-body-color: #231b17;
+        --bs-secondary-color: #5a4b42;
+        --bs-border-color: #e6ddd6;
         --bs-border-radius: 0.5rem;
         --bs-border-radius-lg: 0.75rem;
         --bs-body-font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
         --seva-display-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         --seva-mono-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         --seva-surface: #ffffff;
-        --seva-surface-muted: #f1f5f9;
-        --seva-ink: #0f172a;
-        --seva-ink-muted: #475569;
-        --seva-ink-subtle: #64748b;
-        --seva-accent: #1d4ed8;
+        --seva-surface-muted: #f2ece7;
+        --seva-ink: #231b17;
+        --seva-ink-muted: #5a4b42;
+        --seva-ink-subtle: #736258;
+        --seva-accent: #7d5d4c;
+        --seva-complete: #2d6a4f;
         --seva-ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -93,6 +104,10 @@
         font-family: var(--seva-display-font);
         letter-spacing: -0.025em;
         color: var(--seva-ink);
+      }
+
+      .text-primary {
+        color: var(--brand-dark) !important;
       }
 
       .font-mono-tabular {
@@ -176,17 +191,22 @@
 
       /* Top Bar */
       .seva-navbar {
-        background-color: rgba(255, 255, 255, 0.9);
+        background-color: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--bs-border-color);
       }
 
-      .seva-navbar .navbar-brand {
-        font-family: var(--seva-display-font);
-        font-weight: 700;
-        font-size: 1.075rem;
-        letter-spacing: -0.02em;
-        color: var(--seva-ink);
+      .seva-brand-link {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        padding: 0.15rem 0;
+      }
+
+      #nav-logo {
+        display: none;
+        height: 40px;
+        width: auto;
       }
 
       .seva-nav-link {
@@ -206,7 +226,7 @@
         right: 0;
         bottom: 0;
         height: 1.5px;
-        background-color: var(--seva-accent);
+        background-color: var(--brand);
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 180ms var(--seva-ease);
@@ -224,12 +244,14 @@
 
       /* Buttons */
       .btn-primary {
-        --bs-btn-bg: #1d4ed8;
-        --bs-btn-border-color: #1d4ed8;
-        --bs-btn-hover-bg: #1e40af;
-        --bs-btn-hover-border-color: #1e40af;
-        --bs-btn-active-bg: #1e3a8a;
-        --bs-btn-active-border-color: #1e3a8a;
+        --bs-btn-bg: #7d5d4c;
+        --bs-btn-border-color: #7d5d4c;
+        --bs-btn-hover-bg: #694d3f;
+        --bs-btn-hover-border-color: #694d3f;
+        --bs-btn-active-bg: #584034;
+        --bs-btn-active-border-color: #584034;
+        --bs-btn-disabled-bg: #b9a497;
+        --bs-btn-disabled-border-color: #b9a497;
         font-weight: 500;
         transition:
           background-color 160ms var(--seva-ease),
@@ -240,7 +262,7 @@
 
       .btn-primary:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px -6px rgba(29, 78, 216, 0.45);
+        box-shadow: 0 6px 18px -6px rgba(125, 93, 76, 0.45);
       }
 
       .btn-primary:active {
@@ -248,6 +270,14 @@
       }
 
       .btn-outline-secondary {
+        --bs-btn-color: #5a4b42;
+        --bs-btn-border-color: #d7cbc2;
+        --bs-btn-hover-color: #231b17;
+        --bs-btn-hover-bg: #f2ece7;
+        --bs-btn-hover-border-color: #c2b2a6;
+        --bs-btn-active-color: #231b17;
+        --bs-btn-active-bg: #e9dfd7;
+        --bs-btn-active-border-color: #b4a193;
         transition:
           background-color 160ms var(--seva-ease),
           border-color 160ms var(--seva-ease),
@@ -266,21 +296,22 @@
       .btn:focus-visible,
       .form-control:focus-visible,
       .accordion-button:focus-visible,
-      .form-check-input:focus-visible {
-        outline: 2px solid var(--seva-accent);
+      .form-check-input:focus-visible,
+      .seva-tab-btn:focus-visible {
+        outline: 2px solid var(--brand-dark);
         outline-offset: 2px;
         box-shadow: none;
       }
 
-      /* Architectural Hero Section */
+      /* Architectural Hero Section tinted with #a27f6b */
       .seva-hero {
         position: relative;
         overflow: hidden;
         background-color: var(--seva-surface);
         background-image:
-          radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.065), transparent 45%),
-          radial-gradient(circle at 12% 85%, rgba(15, 23, 42, 0.03), transparent 40%),
-          radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+          radial-gradient(circle at 86% 18%, rgba(var(--brand-rgb), 0.14), transparent 46%),
+          radial-gradient(circle at 12% 88%, rgba(var(--brand-rgb), 0.07), transparent 42%),
+          radial-gradient(#dfd4cb 0.8px, transparent 0.8px);
         background-size: 100% 100%, 100% 100%, 24px 24px;
         border-bottom: 1px solid var(--bs-border-color);
         padding-top: 3.75rem;
@@ -307,16 +338,31 @@
       }
 
       .seva-hero-card {
-        background-color: rgba(255, 255, 255, 0.94);
+        background-color: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
         border: 1px solid var(--bs-border-color);
         border-radius: var(--bs-border-radius-lg);
-        box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 14px 36px -18px rgba(35, 27, 23, 0.14);
+      }
+
+      .seva-hero-logo-swatch {
+        background-color: var(--brand);
+        border-radius: 0.5rem;
+        padding: 0.65rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .seva-hero-logo-swatch img {
+        height: 28px;
+        width: auto;
+        display: block;
       }
 
       .seva-stat-value {
         font-family: var(--seva-display-font);
-        font-size: 1.5rem;
+        font-size: 1.55rem;
         font-weight: 700;
         line-height: 1.15;
         color: var(--seva-ink);
@@ -328,12 +374,12 @@
         color: var(--seva-ink-subtle);
       }
 
-      /* Search Toolbar */
+      /* Search Toolbar & Category Tabs (inside content section, NOT header) */
       .seva-toolbar-panel {
         background-color: var(--seva-surface);
         border: 1px solid var(--bs-border-color);
         border-radius: var(--bs-border-radius-lg);
-        box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 4px 16px -8px rgba(35, 27, 23, 0.06);
       }
 
       .seva-search-wrap {
@@ -355,6 +401,7 @@
         min-height: 44px;
         border-color: var(--bs-border-color);
         background-color: var(--bs-body-bg);
+        color: var(--seva-ink);
         font-size: 0.94rem;
         transition:
           background-color 160ms var(--seva-ease),
@@ -362,10 +409,14 @@
           box-shadow 160ms var(--seva-ease);
       }
 
+      .seva-search-input::placeholder {
+        color: var(--seva-ink-subtle);
+      }
+
       .seva-search-input:focus {
         background-color: var(--seva-surface);
-        border-color: var(--seva-accent);
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.18);
       }
 
       .seva-search-clear {
@@ -390,6 +441,61 @@
         color: var(--seva-ink);
       }
 
+      .seva-tabs-track {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        padding: 0.25rem;
+        background-color: var(--seva-surface-muted);
+        border-radius: 0.5rem;
+      }
+
+      .seva-tab-btn {
+        border: 0;
+        background: transparent;
+        color: var(--seva-ink-muted);
+        font-size: 0.855rem;
+        font-weight: 500;
+        padding: 0.5rem 0.875rem;
+        min-height: 40px;
+        border-radius: 0.375rem;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        transition:
+          background-color 160ms var(--seva-ease),
+          color 160ms var(--seva-ease),
+          box-shadow 160ms var(--seva-ease);
+      }
+
+      .seva-tab-btn:hover {
+        color: var(--seva-ink);
+      }
+
+      .seva-tab-btn.is-active {
+        background-color: var(--brand);
+        color: #ffffff;
+        box-shadow: 0 2px 8px -2px rgba(var(--brand-rgb), 0.45);
+      }
+
+      .seva-tab-btn.is-active .seva-tab-count {
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .seva-tab-count {
+        font-family: var(--seva-mono-font);
+        font-size: 0.76rem;
+        color: var(--seva-ink-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .seva-category-heading {
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.875rem;
+        border-bottom: 1px solid var(--bs-border-color);
+      }
+
       /* Bootstrap 5 Accordion Customization */
       .seva-accordion {
         --bs-accordion-bg: var(--seva-surface);
@@ -401,7 +507,7 @@
         --bs-accordion-btn-color: var(--seva-ink);
         --bs-accordion-btn-bg: var(--seva-surface);
         --bs-accordion-active-color: var(--seva-ink);
-        --bs-accordion-active-bg: #f8fafc;
+        --bs-accordion-active-bg: #faf6f3;
         --bs-accordion-btn-focus-box-shadow: none;
         --bs-accordion-body-padding-x: 1.25rem;
         --bs-accordion-body-padding-y: 1.125rem;
@@ -419,14 +525,14 @@
       }
 
       .seva-accordion .accordion-item:hover {
-        border-color: #cbd5e1;
-        box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.12);
+        border-color: #d0bfb2;
+        box-shadow: 0 6px 20px -10px rgba(35, 27, 23, 0.14);
         transform: translateY(-1px);
       }
 
       .seva-accordion .accordion-item.is-open {
-        border-color: rgba(29, 78, 216, 0.35);
-        box-shadow: 0 12px 28px -14px rgba(29, 78, 216, 0.16);
+        border-color: var(--brand-border-active);
+        box-shadow: 0 12px 28px -14px rgba(var(--brand-rgb), 0.28);
       }
 
       .seva-accordion .accordion-button {
@@ -459,7 +565,7 @@
 
       .seva-accordion .accordion-item:hover .seva-service-index,
       .seva-accordion .accordion-item.is-open .seva-service-index {
-        color: var(--seva-accent);
+        color: var(--brand-dark);
       }
 
       .seva-service-title {
@@ -485,7 +591,7 @@
       }
 
       .seva-service-meta.is-complete {
-        color: #15803d;
+        color: var(--seva-complete);
       }
 
       .seva-check-pop {
@@ -511,13 +617,13 @@
       .seva-progress-fill {
         height: 100%;
         width: 100%;
-        background-color: var(--seva-accent);
+        background-color: var(--brand);
         transform-origin: left center;
         transition: transform 240ms var(--seva-ease), background-color 240ms var(--seva-ease);
       }
 
       .seva-progress-fill.is-complete {
-        background-color: #15803d;
+        background-color: var(--seva-complete);
       }
 
       /* Document Checklist Items */
@@ -555,15 +661,15 @@
         margin-top: 0.2rem;
         flex-shrink: 0;
         cursor: pointer;
-        border-color: #cbd5e1;
+        border-color: #cbbab0;
         transition:
           background-color 150ms var(--seva-ease),
           border-color 150ms var(--seva-ease);
       }
 
       .seva-doc-checkbox:checked {
-        background-color: var(--seva-accent);
-        border-color: var(--seva-accent);
+        background-color: var(--brand-dark);
+        border-color: var(--brand-dark);
       }
 
       .seva-doc-num {
@@ -585,6 +691,15 @@
       .seva-doc-row.is-checked .seva-doc-text {
         color: var(--seva-ink-subtle);
         text-decoration: line-through;
+      }
+
+      .seva-service-note {
+        font-size: 0.935rem;
+        color: var(--seva-ink-muted);
+        background-color: var(--brand-soft);
+        border-radius: 0.5rem;
+        padding: 0.875rem 1rem;
+        margin: 0;
       }
 
       .seva-subsection {
@@ -620,7 +735,7 @@
       }
 
       .seva-step-cell:hover {
-        background-color: #fcfdff;
+        background-color: #fdfbfa;
       }
 
       @media (min-width: 768px) {
@@ -646,7 +761,7 @@
         border: 1px solid var(--bs-border-color);
         background-color: var(--seva-surface);
         color: var(--seva-ink);
-        box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+        box-shadow: 0 8px 24px -8px rgba(35, 27, 23, 0.2);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -668,53 +783,41 @@
       }
 
       .seva-scroll-top:hover {
-        border-color: var(--seva-accent);
-        color: var(--seva-accent);
+        border-color: var(--brand);
+        color: var(--brand-dark);
         transform: translateY(-2px);
       }
 
       /* Footer */
       .seva-footer {
-        background-color: var(--seva-surface);
-        border-top: 1px solid var(--bs-border-color);
-        color: var(--seva-ink-muted);
+        background-color: var(--brand);
+        color: #ffffff;
         font-size: 0.875rem;
       }
 
-      /* Print Styles */
-      @media print {
-        .no-print {
-          display: none !important;
-        }
-        body {
-          background-color: #ffffff;
-          color: #000000;
-        }
-        .seva-hero {
-          background-image: none;
-          padding-top: 1rem;
-          padding-bottom: 1rem;
-          border-bottom: 1px solid #cbd5e1;
-        }
-        .accordion-collapse {
-          display: block !important;
-          height: auto !important;
-        }
-        .accordion-item {
-          break-inside: avoid;
-          border-color: #cbd5e1 !important;
-          box-shadow: none !important;
-          transform: none !important;
-        }
+      .seva-footer a {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .seva-footer a:hover {
+        color: #ffffff;
+      }
+
+      /* Error Banner */
+      .seva-error-card {
+        max-width: 460px;
+        margin: 0 auto;
       }
     </style>
   </head>
   <body id="top">
-    <!-- Top Navigation -->
-    <header class="sticky-top seva-navbar no-print">
+    <!-- Top Navigation (No category tabs in header) -->
+    <header class="sticky-top seva-navbar">
       <nav class="navbar navbar-expand-md py-2" aria-label="Primary navigation">
         <div class="container seva-container gap-3">
-          <a class="navbar-brand text-nowrap m-0" href="#top" id="brand-header">AR Enterprises</a>
+          <a class="seva-brand-link m-0" href="#top" aria-label="AR Enterprises Home">
+            <img id="nav-logo" alt="AR Enterprises" src="" />
+          </a>
 
           <button
             class="navbar-toggler border-0 shadow-none"
@@ -752,10 +855,10 @@
                 Required document checklists for every service.
               </h1>
               <p class="seva-hero-lead mb-4 animate-fade-up animate-delay-1" id="hero-tagline">
-                Required document checklists for certificates, identity cards, utility connections, corrections, and welfare applications.
+                Required document checklists for certificates, identity cards, utility connections, corrections, RTO work, and welfare applications.
               </p>
 
-              <div class="d-flex flex-wrap align-items-center gap-3 no-print animate-fade-up animate-delay-2">
+              <div class="d-flex flex-wrap align-items-center gap-3 animate-fade-up animate-delay-2">
                 <a href="#services" class="btn btn-primary px-4 py-2 text-nowrap" id="hero-browse-btn">
                   Browse Services
                 </a>
@@ -767,9 +870,14 @@
 
             <div class="col-lg-5 animate-fade-up animate-delay-1">
               <div class="seva-hero-card p-4">
-                <div class="pb-3 mb-3 border-bottom">
-                  <div class="seva-stat-value" id="hero-services-count">0</div>
-                  <div class="seva-stat-label">Available Services</div>
+                <div class="d-flex align-items-center justify-content-between gap-3 pb-3 mb-3 border-bottom">
+                  <div>
+                    <div class="seva-stat-value" id="hero-services-count">–</div>
+                    <div class="seva-stat-label">Available Services</div>
+                  </div>
+                  <div class="seva-hero-logo-swatch" aria-hidden="true">
+                    <img id="hero-logo" alt="" src="" />
+                  </div>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 mb-1 text-dark fw-semibold small">
@@ -796,22 +904,22 @@
         </div>
       </section>
 
-      <!-- All Services Accordion -->
+      <!-- Services Directory with Category Tabs & Bootstrap 5 Accordion -->
       <section id="services" class="py-5">
         <div class="container seva-container">
           <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
             <div>
               <h2 class="h4 mb-1">All Services</h2>
               <p class="seva-meta-strip mb-0 tabular-nums">
-                <span id="services-count-label">0 of 0 services</span>
+                <span id="services-count-label">Loading services…</span>
                 <span aria-hidden="true"> · </span>
                 <span>Click any service to reveal required documents</span>
               </p>
             </div>
           </div>
 
-          <!-- Search & Action Toolbar -->
-          <div class="seva-toolbar-panel p-3 mb-4 no-print">
+          <!-- Search, Actions & Category Filter Tabs -->
+          <div class="seva-toolbar-panel p-3 mb-4">
             <div class="row g-3 align-items-center">
               <div class="col-lg-6">
                 <div class="seva-search-wrap">
@@ -823,7 +931,7 @@
                     id="service-search-input"
                     type="search"
                     class="form-control seva-search-input"
-                    placeholder="Search service or document (e.g. Passport, Stamp Paper)..."
+                    placeholder="Search service or document (e.g. Voter ID, Passport, RTO)..."
                     aria-label="Search services or required documents"
                   />
                   <button
@@ -858,19 +966,47 @@
                 </button>
               </div>
             </div>
+
+            <!-- Category Tabs (kept inside the Services section, not the header) -->
+            <div class="mt-3 pt-3 border-top">
+              <div
+                id="category-tabs"
+                class="seva-tabs-track"
+                role="tablist"
+                aria-label="Service categories"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Loading / Error / Empty States -->
+          <div id="loading-state" class="seva-surface-card p-5 text-center">
+            <div class="spinner-border text-primary mb-3" role="status">
+              <span class="visually-hidden">Loading services…</span>
+            </div>
+            <p class="small text-secondary mb-0">Loading services from data.json…</p>
+          </div>
+
+          <div id="error-state" class="seva-surface-card seva-error-card p-4 text-center d-none">
+            <h3 class="h6 mb-2">Unable to load data.json</h3>
+            <p class="small text-secondary mb-3" id="error-state-msg">
+              Make sure data.json is placed in the same folder as index.html.
+            </p>
+            <button id="retry-load-btn" type="button" class="btn btn-primary btn-sm px-4">
+              Retry
+            </button>
           </div>
 
           <div id="empty-state" class="seva-surface-card p-5 text-center d-none">
             <h3 class="h6 mb-2">No matching services found</h3>
             <p class="small text-secondary mb-3" id="empty-state-msg">
-              No service or document matched your search. Try searching for Aadhaar, Residence, Ration Card, or Pension.
+              No service or document matched your search. Try searching for Aadhaar, Voter ID Card, Domicile, or RTO.
             </p>
             <button id="empty-clear-btn" type="button" class="btn btn-outline-secondary btn-sm px-3">
-              Clear Search
+              Clear Filters
             </button>
           </div>
 
-          <div class="accordion seva-accordion" id="allServicesAccordion"></div>
+          <div id="services-container" class="d-flex flex-column gap-4"></div>
         </div>
       </section>
 
@@ -910,7 +1046,7 @@
                   <p class="small text-secondary mb-0" id="visit-shop-details"></p>
                 </div>
 
-                <div class="col-lg-4 d-flex justify-content-lg-end no-print">
+                <div class="col-lg-4 d-flex justify-content-lg-end">
                   <a href="#services" class="btn btn-primary px-4 py-2 text-nowrap">
                     Review Checklists
                   </a>
@@ -923,399 +1059,21 @@
     </main>
 
     <!-- Scroll to Top -->
-    <a id="scroll-top-btn" href="#top" class="seva-scroll-top no-print" aria-label="Scroll back to top">
+    <a id="scroll-top-btn" href="#top" class="seva-scroll-top" aria-label="Scroll back to top">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m18 15-6-6-6 6"></path>
       </svg>
     </a>
 
     <!-- Footer -->
-    <footer class="seva-footer py-4 no-print">
+    <footer class="seva-footer py-4">
       <div class="container seva-container">
         <div class="d-flex align-items-center justify-content-between">
-          <span class="fw-semibold text-dark" id="brand-footer">AR Enterprises</span>
-          <a href="#top" class="text-decoration-none text-secondary small">Back to top</a>
+          <span class="fw-semibold" id="brand-footer">AR Enterprises</span>
+          <a href="#top" class="text-decoration-none small">Back to top</a>
         </div>
       </div>
     </footer>
-
-    <!-- ===================================================================
-         SERVICE DATA JSON
-         To add a new service or add a document point tomorrow, edit this
-         JSON block and save index.html — the page updates automatically.
-         =================================================================== -->
-    <script id="services-data" type="application/json">
-      {
-        "shop": {
-          "name": "AR Enterprises",
-          "tagline": "Required document checklists for certificates, identity cards, utility connections, corrections, and welfare applications.",
-          "hours": "Monday – Saturday, 9:30 AM – 6:30 PM",
-          "notice": "Documents can be shared in clear digital format (scan or photo of the original) or brought in person."
-        },
-        "services": [
-          {
-            "id": "residence-certificate",
-            "title": "Residence Certificate",
-            "documents": [
-              "Photos – 01",
-              "Birth Certificate / PAN Card",
-              "School Leaving",
-              "School Bonafide (From LKG to Final Class)",
-              "All Passing Certificates",
-              "Old Residence Certificate (If Available)",
-              "Voting Card",
-              "Aadhaar Card",
-              "Work Experience Certificate (If Any)",
-              "House Tax / Light Bill / Ration Card",
-              "Marriage Certificate (If Married)",
-              "Self-Declaration",
-              "Parents / Husband's Documents (Aadhaar / Voting / PAN / Old Residence Cert.)",
-              "Mobile No. & Email ID"
-            ]
-          },
-          {
-            "id": "employment-card",
-            "title": "Employment Card",
-            "documents": [
-              "15 Years Residence Certificate (RC)",
-              "Education Certificates / Experience Certificate",
-              "Photo – 01",
-              "Aadhaar / Voting Card",
-              "Address Proof"
-            ]
-          },
-          {
-            "id": "caste-certificate",
-            "title": "Caste Certificate",
-            "documents": [
-              "Photos – 01",
-              "Birth Certificate",
-              "School Leaving",
-              "Voting Card",
-              "Aadhaar Card",
-              "Ration Card / Light Bill / House Tax",
-              "Income of 03 Years",
-              "Samaj Certificate",
-              "Father / Uncle OBC",
-              "15 Years Residence of Applicant",
-              "Father Birth Certificate",
-              "OBC / SC Self-Declaration",
-              "Mobile No. & Email ID"
-            ]
-          },
-          {
-            "id": "voting-card",
-            "title": "Voting Card",
-            "documents": [
-              "Birth / School Leaving / PAN Card",
-              "Photo – 01",
-              "Electricity Bill",
-              "Bank Passbook",
-              "Family Members / Nearest Voting Card"
-            ]
-          },
-          {
-            "id": "pan-card-form-correction",
-            "title": "PAN Card (49A Form or Correction Form)",
-            "documents": [
-              "03 Photos",
-              "Aadhaar Card (With Full Date of Birth)",
-              "Old PAN Card (For Correction)",
-              "Email ID & Mobile No."
-            ]
-          },
-          {
-            "id": "pan-aadhaar-linking",
-            "title": "PAN Card Linking to Aadhaar",
-            "documents": [
-              "Aadhaar Card",
-              "PAN Card"
-            ]
-          },
-          {
-            "id": "passport",
-            "title": "Passport",
-            "documents": [
-              "Aadhaar / Voting / PAN / Bank Passbook",
-              "Photo",
-              "Old Passport Copy (If Renewal or Lost)",
-              "SSC / HSSC / Graduation Certificate for ECNR",
-              "Mobile No. & Email ID"
-            ]
-          },
-          {
-            "id": "marriage-registration",
-            "title": "Marriage Registration",
-            "documents": [
-              "Groom (1 Photo / Aadhaar / RC 06 Months and Birth)",
-              "Bride (1 Photo / Aadhaar / RC 06 Months or Affidavit / Birth)",
-              "Witness – 03 People (No Family / Relatives)"
-            ]
-          },
-          {
-            "id": "goa-police-pcc",
-            "title": "Goa Police PCC",
-            "documents": [
-              "Aadhaar Card",
-              "Voting Card",
-              "PAN Card",
-              "Photo – 01",
-              "Mobile & Email ID"
-            ]
-          },
-          {
-            "id": "e-shram-card",
-            "title": "E-Shram Card",
-            "documents": [
-              "Aadhaar Card",
-              "Passbook",
-              "Nominee Aadhaar Card",
-              "Rs. 100/- for Card"
-            ]
-          },
-          {
-            "id": "senior-citizen-card",
-            "title": "Senior Citizen Card",
-            "documents": [
-              "Aadhaar Card",
-              "Voting Card",
-              "Photo – 02",
-              "ID With Full Date of Birth",
-              "Blood Group and Contact No.",
-              "15 Years Residence Certificate"
-            ]
-          },
-          {
-            "id": "msme-udyam-registration",
-            "title": "MSME / Udyam Registration",
-            "documents": [
-              "Aadhaar Card",
-              "PAN Card",
-              "Business Name and Description",
-              "Mobile No. & Email ID",
-              "Bank Details",
-              "Business & Office Address"
-            ]
-          },
-          {
-            "id": "electricity-connection",
-            "title": "Electricity Connection",
-            "documents": [
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Rs. 100/- Stamp Paper",
-              "Nearest Bill",
-              "1 File & 02 Point Test Report on the Form"
-            ]
-          },
-          {
-            "id": "water-connection",
-            "title": "Water Connection",
-            "documents": [
-              "Form From Department",
-              "Income Certificate",
-              "Ration Card",
-              "Aadhaar Card",
-              "Voting Card",
-              "Nearest Water Bill",
-              "Rs. 100/- Stamp Paper",
-              "Rs. 2/- Special Adhesive Stamp / DD of Rs. 50/-"
-            ]
-          },
-          {
-            "id": "sewerage-connection",
-            "title": "Sewerage Connection",
-            "documents": [
-              "Form From Department",
-              "01 File",
-              "Ration Card",
-              "Aadhaar Card",
-              "Voting Card",
-              "House Tax",
-              "Recent Water Bill"
-            ]
-          },
-          {
-            "id": "gstr-registration",
-            "title": "GSTR Registration",
-            "documents": [
-              "PAN Card / Aadhaar Card",
-              "Bank Statement / Cancel Cheque",
-              "Passport Size Photograph",
-              "Trade Name and Product & Service Description",
-              "Lease Agreement (If Office is Rented)",
-              "No Objection Certificate (NOC) From the Landlord",
-              "Electricity Bill / Utility Bill",
-              "Property Papers (If Owned) With Electricity Bills"
-            ]
-          },
-          {
-            "id": "nil-encumbrance-certificate",
-            "title": "Nil Encumbrance Certificate",
-            "documents": [
-              "ID Proof",
-              "Sale Deed / Property Card / Form D / Survey Plan / I&XIV",
-              "Mobile No. & Email ID"
-            ]
-          },
-          {
-            "id": "griha-adhaar-scheme",
-            "title": "Griha Adhaar Scheme",
-            "documents": [
-              "Birth Certificate of Applicant",
-              "Marriage Certificate of the Applicant",
-              "Residence Certificate of the Applicant (Showing 15 Years of Residence in Goa)",
-              "Husband's Birth Certificate (In Case the Applicant is Born Outside Goa)",
-              "Husband's Residence Certificate Showing 15 Years of Residence in Goa (In Case the Applicant is Born Outside Goa)",
-              "Child Birth Certificate (In Case the Applicant is a Widow and Availing Benefit From DSSS)",
-              "Child Life Certificate (In Case the Applicant is a Widow and Availing Benefit From DSSS)",
-              "EPIC Card / Aadhaar Card",
-              "Income Proof",
-              "Saving Bank Account Details",
-              "Applicant Photo and Signature",
-              "Self-Declaration of Occupation and Income",
-              "Verification Report (Signed by Any Gazetted Officer or MLA or MP)"
-            ]
-          },
-          {
-            "id": "ddssy-scheme",
-            "title": "(DDSSY) Deen Dayal Swasthya Seva Yojana",
-            "documents": [
-              "Aadhaar Card",
-              "Residence Proof of More Than 5 Years (Voter Card / Driving Licence / Passport / Residence Cert.)",
-              "Ration Card",
-              "Family Documents (Marriage Cert. / Aadhaar / Children's Birth Cert.)",
-              "Mobile No. / Email ID"
-            ]
-          },
-          {
-            "id": "ration-card",
-            "title": "Ration Card",
-            "documents": [
-              "Bank Book",
-              "Gas Book",
-              "Ration Shop Details",
-              "1 Photo",
-              "Birth Cert. / Affidavit",
-              "Address Proof (House Tax / Electricity Bill)",
-              "Aadhaar / Birth",
-              "Children's (Aadhaar / Birth Cert.)"
-            ]
-          },
-          {
-            "id": "ladli-laxmi-scheme",
-            "title": "Ladli Laxmi Scheme",
-            "documents": [
-              "Birth Certificate",
-              "Leaving Certificate or Bonafide Certificate",
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Residence Certificate",
-              "Rs. 1 Revenue Stamp – 01",
-              "Photos – 03",
-              "If Married – Invitation Card",
-              "If Married – Civil Marriage Registration Certificate",
-              "Parents Documents",
-              "If Goan – Residence Certificate 15 Years",
-              "If Non-Goan – Residence Certificate 25 Years",
-              "Income Certificate (Less Than 3 Lakhs)"
-            ]
-          },
-          {
-            "id": "senior-citizen-pension",
-            "title": "Senior Citizen Pension",
-            "documents": [
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Bank Passbook With MICR and IFSC (Single Account)",
-              "Birth / PAN / Passport / School Leaving",
-              "Photo – 02",
-              "Income Certificate (24000/-) or Rs. 100/- Stamp Paper"
-            ]
-          },
-          {
-            "id": "widow-pension",
-            "title": "Widow Pension",
-            "documents": [
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Bank Passbook With MICR and IFSC (Single A/C)",
-              "Marriage Certificate or Childbirth Certificate",
-              "Photos – 02",
-              "Income Certificate (24000/-) or Rs. 100/- Stamp Paper",
-              "Husband's Death Certificate"
-            ]
-          },
-          {
-            "id": "pension-unmarried",
-            "title": "Pension – Unmarried (50 Years & Above)",
-            "documents": [
-              "D.S.S. Form",
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Bank Passbook Single A/C",
-              "02 Photos",
-              "Birth Certificate",
-              "Income Certificate (24000/-) or 100 Rs. Stamp Paper",
-              "Residence Certificate 15 Years",
-              "Unmarried Affidavit 100 Rs. Stamp Paper"
-            ]
-          },
-          {
-            "id": "disabled-pension-minor",
-            "title": "Disabled Pension (Minor)",
-            "documents": [
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Photos – 02 (01 Photo of Parent)",
-              "Applicant Bank Passbook With MICR and IFSC (Joint A/C)",
-              "Govt Disability Certificate",
-              "Birth Certificate"
-            ]
-          },
-          {
-            "id": "legal-guardian-mentally-ill",
-            "title": "Legal Guardian for Mentally Ill",
-            "documents": [
-              "Utilization Affidavit (For Minors) or 100 Rs. Stamp Paper",
-              "Income Certificate (24000/-) or Rs. 100/- Stamp Paper"
-            ]
-          },
-          {
-            "id": "dss-pension-transfer",
-            "title": "DSS Pension Transfer",
-            "documents": [
-              "Ration Card",
-              "Voting Card",
-              "Aadhaar Card",
-              "Bank Passbook (Single A/C)",
-              "Marriage Certificate or Childbirth Certificate",
-              "Birth Certificate / PAN Card / Passport / School",
-              "Photos – 02",
-              "Govt. Disability Certificate"
-            ],
-            "subSections": [
-              {
-                "title": "Husband's Documents",
-                "documents": [
-                  "Photos – 01",
-                  "Bank Passbook Submitted for DSS Scheme",
-                  "DSS Sanction No.",
-                  "Death Certificate",
-                  "Mobile No. / Email ID"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    </script>
 
     <!-- Bootstrap 5.3.3 JS Bundle -->
     <script
@@ -1324,19 +1082,74 @@
       crossorigin="anonymous"
     ></script>
 
+    <!-- Inline Vector Logo Generator (used for both favicon and header/hero logo) -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const brandColor = '#a27f6b';
+        const logoStrokeColor = '#8c6957';
+
+        const arMonogramPaths = `
+          <path fill-rule="evenodd" d="M443,16 L488,16 L686,499 L640,499 C616,422 572,337 478,337 C424,337 380,362 355,499 L306,499 L454,68 C456,48 451,28 443,16 Z M469,80 L558,329 C532,312 503,305 473,305 C440,305 415,314 395,332 Z" />
+          <path d="M652,25 L752,25 C835,25 873,88 873,168 C873,234 832,276 760,291 L893,498 L838,498 L705,314 C684,299 662,296 644,290 C642,276 664,274 715,274 C788,274 825,232 825,168 C825,95 790,48 712,48 C682,48 660,46 647,39 C642,32 645,25 652,25 Z" />
+        `;
+
+        const swooshPath = `<path d="M2,753 Q600,601 1194,753 Q600,645 2,753 Z" />`;
+
+        const fullLogoContent = `
+          ${arMonogramPaths}
+          <text x="600" y="638" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="94" font-weight="600" letter-spacing="22" text-anchor="middle">ENTERPRISES</text>
+          ${swooshPath}
+        `;
+
+        // 1. Favicon SVG (white monogram on #a27f6b rounded tile matching the logo image)
+        const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="96" fill="${brandColor}"/>
+          <g fill="#ffffff" transform="translate(256,238) scale(0.56) translate(-600,-257)">
+            ${arMonogramPaths}
+          </g>
+          <path d="M74,432 Q256,374 438,432 Q256,396 74,432 Z" fill="#ffffff"/>
+        </svg>`;
+        const faviconDataUrl = 'data:image/svg+xml,' + encodeURIComponent(faviconSvg);
+
+        const favicon = document.getElementById('favicon');
+        if (favicon) favicon.href = faviconDataUrl;
+
+        // 2. Navbar Logo SVG (warm bronze #8c6957 on crisp white header)
+        const navSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="${logoStrokeColor}">${fullLogoContent}</svg>`;
+        const navDataUrl = 'data:image/svg+xml,' + encodeURIComponent(navSvg);
+
+        const navLogo = document.getElementById('nav-logo');
+        if (navLogo) {
+          navLogo.src = navDataUrl;
+          navLogo.style.height = '42px';
+          navLogo.style.width = 'auto';
+          navLogo.style.display = 'block';
+        }
+
+        // 3. Hero Swatch Logo SVG (white logo on #a27f6b badge mirroring the exact original image)
+        const heroSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="#ffffff">${fullLogoContent}</svg>`;
+        const heroDataUrl = 'data:image/svg+xml,' + encodeURIComponent(heroSvg);
+
+        const heroLogo = document.getElementById('hero-logo');
+        if (heroLogo) {
+          heroLogo.src = heroDataUrl;
+        }
+      });
+    </script>
+
+    <!-- Data Loader & Interactive Accordion Logic -->
     <script>
       (function () {
-        const STORAGE_KEY = 'ar_enterprises_checked_docs_v1';
-        const rawJson = document.getElementById('services-data').textContent;
-        const data = JSON.parse(rawJson);
+        const STORAGE_KEY = 'ar_enterprises_checked_docs_v2';
 
-        const allServices = Array.isArray(data.services)
-          ? data.services
-          : Array.isArray(data.sections)
-            ? data.sections.flatMap((s) => s.services || [])
-            : [];
-
+        let appData = null;
+        let categories = [];
+        let allServices = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
         let checkedItems = {};
+        const expandedIds = {};
+
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
           if (saved) checkedItems = JSON.parse(saved);
@@ -1344,42 +1157,17 @@
           checkedItems = {};
         }
 
-        const expandedIds = {};
-        if (allServices.length > 0) {
-          expandedIds[allServices[0].id] = true;
-        }
-
-        let searchQuery = '';
-
-        // Populate static metadata from JSON
-        const shop = data.shop || {};
-        document.getElementById('brand-header').textContent = shop.name || 'AR Enterprises';
-        document.getElementById('brand-footer').textContent = shop.name || 'AR Enterprises';
-        document.getElementById('visit-shop-name').textContent = shop.name || 'AR Enterprises';
-        document.getElementById('hero-tagline').textContent = shop.tagline || '';
-        document.getElementById('hero-services-count').textContent = String(allServices.length);
-        document.getElementById('hero-browse-btn').textContent =
-          'Browse ' + allServices.length + ' Services';
-        document.getElementById('hero-hours').textContent = shop.hours || '';
-        document.getElementById('hero-notice').textContent = shop.notice || '';
-        const visitShopDetailsEl = document.getElementById('visit-shop-details');
-        visitShopDetailsEl.textContent = '';
-        if (shop.hours) {
-          visitShopDetailsEl.appendChild(document.createTextNode('Open ' + shop.hours + '.'));
-          if (shop.notice) {
-            visitShopDetailsEl.appendChild(document.createElement('br'));
-          }
-        }
-        if (shop.notice) {
-          visitShopDetailsEl.appendChild(document.createTextNode(shop.notice));
-        }
-
-        const accordionEl = document.getElementById('allServicesAccordion');
+        const tabsEl = document.getElementById('category-tabs');
+        const containerEl = document.getElementById('services-container');
         const searchInput = document.getElementById('service-search-input');
         const searchClearBtn = document.getElementById('search-clear-btn');
         const expandAllBtn = document.getElementById('expand-all-btn');
         const resetCheckedBtn = document.getElementById('reset-checked-btn');
         const resetCheckedLabel = document.getElementById('reset-checked-label');
+        const loadingStateEl = document.getElementById('loading-state');
+        const errorStateEl = document.getElementById('error-state');
+        const errorStateMsg = document.getElementById('error-state-msg');
+        const retryLoadBtn = document.getElementById('retry-load-btn');
         const emptyStateEl = document.getElementById('empty-state');
         const emptyStateMsg = document.getElementById('empty-state-msg');
         const emptyClearBtn = document.getElementById('empty-clear-btn');
@@ -1390,37 +1178,129 @@
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedItems));
           } catch (e) {
-            // Ignore storage errors
+            // Ignore storage quota errors
           }
-        }
-
-        function getFilteredServices() {
-          const q = searchQuery.trim().toLowerCase();
-          if (!q) return allServices;
-          return allServices.filter((service) => {
-            if ((service.title || '').toLowerCase().includes(q)) return true;
-            if ((service.documents || []).some((d) => d.toLowerCase().includes(q))) return true;
-            if (Array.isArray(service.subSections)) {
-              return service.subSections.some(
-                (sub) =>
-                  (sub.title || '').toLowerCase().includes(q) ||
-                  (sub.documents || []).some((d) => d.toLowerCase().includes(q))
-              );
-            }
-            return false;
-          });
         }
 
         function countCheckedTotal() {
           return Object.values(checkedItems).filter(Boolean).length;
         }
 
-        function updateToolbarState(filtered) {
-          countLabel.textContent = filtered.length + ' of ' + allServices.length + ' services';
+        function normalizeCategories(raw) {
+          if (Array.isArray(raw.categories)) return raw.categories;
+          if (Array.isArray(raw.sections)) return raw.sections;
+          if (Array.isArray(raw.services)) {
+            return [{id: 'all-services', title: 'All Services', services: raw.services}];
+          }
+          return [];
+        }
+
+        function populateShopInfo() {
+          const shop = (appData && appData.shop) || {};
+          const name = shop.name || 'AR Enterprises';
+          document.getElementById('brand-footer').textContent = name;
+          document.getElementById('visit-shop-name').textContent = name;
+          document.getElementById('hero-tagline').textContent = shop.tagline || '';
+          document.getElementById('hero-services-count').textContent = String(allServices.length);
+          document.getElementById('hero-browse-btn').textContent =
+            'Browse ' + allServices.length + ' Services';
+          document.getElementById('hero-hours').textContent = shop.hours || '';
+          document.getElementById('hero-notice').textContent = shop.notice || '';
+
+          const visitShopDetailsEl = document.getElementById('visit-shop-details');
+          visitShopDetailsEl.textContent = '';
+          if (shop.hours) {
+            visitShopDetailsEl.appendChild(document.createTextNode('Open ' + shop.hours + '.'));
+            if (shop.notice) {
+              visitShopDetailsEl.appendChild(document.createElement('br'));
+            }
+          }
+          if (shop.notice) {
+            visitShopDetailsEl.appendChild(document.createTextNode(shop.notice));
+          }
+        }
+
+        function serviceMatchesQuery(service, q) {
+          if (!q) return true;
+          if ((service.title || '').toLowerCase().includes(q)) return true;
+          if ((service.note || '').toLowerCase().includes(q)) return true;
+          if ((service.documents || []).some((d) => d.toLowerCase().includes(q))) return true;
+          if (Array.isArray(service.subSections)) {
+            return service.subSections.some(
+              (sub) =>
+                (sub.title || '').toLowerCase().includes(q) ||
+                (sub.documents || []).some((d) => d.toLowerCase().includes(q))
+            );
+          }
+          return false;
+        }
+
+        function getFilteredCategories() {
+          const q = searchQuery.trim().toLowerCase();
+          return categories
+            .filter((cat) => activeCategory === 'all' || cat.id === activeCategory)
+            .map((cat) => ({
+              id: cat.id,
+              title: cat.title,
+              description: cat.description,
+              services: (cat.services || []).filter((service) => serviceMatchesQuery(service, q)),
+            }))
+            .filter((cat) => cat.services.length > 0);
+        }
+
+        function getVisibleServices(filteredCats) {
+          return filteredCats.flatMap((cat) => cat.services);
+        }
+
+        function renderTabs() {
+          tabsEl.innerHTML = '';
+
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.setAttribute('role', 'tab');
+          allBtn.setAttribute('aria-selected', String(activeCategory === 'all'));
+          allBtn.className = 'seva-tab-btn' + (activeCategory === 'all' ? ' is-active' : '');
+          allBtn.innerHTML =
+            '<span>All Services</span><span class="seva-tab-count">' + allServices.length + '</span>';
+          allBtn.addEventListener('click', () => {
+            activeCategory = 'all';
+            renderTabs();
+            renderServices();
+          });
+          tabsEl.appendChild(allBtn);
+
+          categories.forEach((cat) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(activeCategory === cat.id));
+            btn.className = 'seva-tab-btn' + (activeCategory === cat.id ? ' is-active' : '');
+
+            const labelSpan = document.createElement('span');
+            labelSpan.textContent = cat.title;
+            const countSpan = document.createElement('span');
+            countSpan.className = 'seva-tab-count';
+            countSpan.textContent = String((cat.services || []).length);
+
+            btn.appendChild(labelSpan);
+            btn.appendChild(countSpan);
+
+            btn.addEventListener('click', () => {
+              activeCategory = cat.id;
+              renderTabs();
+              renderServices();
+            });
+            tabsEl.appendChild(btn);
+          });
+        }
+
+        function updateToolbarState(visibleServices) {
+          countLabel.textContent =
+            visibleServices.length + ' of ' + allServices.length + ' services';
 
           const allExpanded =
-            filtered.length > 0 && filtered.every((s) => Boolean(expandedIds[s.id]));
-          expandAllBtn.disabled = filtered.length === 0;
+            visibleServices.length > 0 && visibleServices.every((s) => Boolean(expandedIds[s.id]));
+          expandAllBtn.disabled = visibleServices.length === 0;
           expandAllBtn.innerHTML = allExpanded
             ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>Collapse All</span>'
             : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Expand All</span>';
@@ -1457,7 +1337,7 @@
           const checkbox = document.createElement('input');
           checkbox.type = 'checkbox';
           checkbox.id = inputId;
-          checkbox.className = 'form-check-input seva-doc-checkbox no-print';
+          checkbox.className = 'form-check-input seva-doc-checkbox';
           checkbox.checked = isChecked;
 
           const numSpan = document.createElement('span');
@@ -1496,8 +1376,18 @@
 
         function updateServiceMetaUI(service, itemEl, metaEl, footerCountEl, progressWrap, progressFill) {
           const {totalDocs, checkedCount} = computeServiceStats(service);
-          const isComplete = checkedCount === totalDocs && totalDocs > 0;
-          const ratio = totalDocs > 0 ? checkedCount / totalDocs : 0;
+
+          if (totalDocs === 0) {
+            metaEl.className = 'seva-service-meta';
+            metaEl.textContent = 'Details on inquiry';
+            if (footerCountEl) footerCountEl.textContent = '';
+            if (progressWrap) progressWrap.classList.add('d-none');
+            itemEl.classList.toggle('is-open', Boolean(expandedIds[service.id]));
+            return;
+          }
+
+          const isComplete = checkedCount === totalDocs;
+          const ratio = checkedCount / totalDocs;
 
           metaEl.className = 'seva-service-meta tabular-nums' + (isComplete ? ' is-complete' : '');
           metaEl.innerHTML = '';
@@ -1514,137 +1404,121 @@
           metaText.textContent =
             checkedCount > 0
               ? checkedCount + ' / ' + totalDocs + ' ready'
-              : totalDocs + (totalDocs === 1 ? ' document' : ' documents');
+              : totalDocs + (totalDocs === 1 ? ' item' : ' items');
           metaEl.appendChild(metaText);
 
-          footerCountEl.textContent = checkedCount + ' of ' + totalDocs + ' checked';
-
-          if (checkedCount > 0) {
-            progressWrap.classList.remove('d-none');
-            progressFill.className = 'seva-progress-fill' + (isComplete ? ' is-complete' : '');
-            progressFill.style.transform = 'scaleX(' + ratio + ')';
-            progressWrap.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
-          } else {
-            progressWrap.classList.add('d-none');
-            progressFill.style.transform = 'scaleX(0)';
+          if (footerCountEl) {
+            footerCountEl.textContent = checkedCount + ' of ' + totalDocs + ' checked';
           }
 
-          if (expandedIds[service.id]) {
-            itemEl.classList.add('is-open');
-          } else {
-            itemEl.classList.remove('is-open');
+          if (progressWrap && progressFill) {
+            if (checkedCount > 0) {
+              progressWrap.classList.remove('d-none');
+              progressFill.className = 'seva-progress-fill' + (isComplete ? ' is-complete' : '');
+              progressFill.style.transform = 'scaleX(' + ratio + ')';
+              progressWrap.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+            } else {
+              progressWrap.classList.add('d-none');
+              progressFill.style.transform = 'scaleX(0)';
+            }
           }
+
+          itemEl.classList.toggle('is-open', Boolean(expandedIds[service.id]));
         }
 
-        function renderServices() {
-          const filtered = getFilteredServices();
-          updateToolbarState(filtered);
-          accordionEl.innerHTML = '';
+        function renderServiceItem(service, displayIndex) {
+          const isExpanded = Boolean(expandedIds[service.id]);
+          const headingId = 'heading-' + service.id;
+          const collapseId = 'collapse-' + service.id;
+          const docs = service.documents || [];
+          const hasDocs = docs.length > 0 || (service.subSections && service.subSections.length > 0);
 
-          if (filtered.length === 0) {
-            emptyStateEl.classList.remove('d-none');
-            emptyStateMsg.textContent =
-              'No service or document matched "' +
-              searchQuery.trim() +
-              '". Try searching for Aadhaar, Residence, Ration Card, or Pension.';
-            return;
-          }
+          const itemEl = document.createElement('div');
+          itemEl.className = 'accordion-item' + (isExpanded ? ' is-open' : '');
 
-          emptyStateEl.classList.add('d-none');
+          const headerEl = document.createElement('h3');
+          headerEl.className = 'accordion-header';
+          headerEl.id = headingId;
 
-          filtered.forEach((service, idx) => {
-            const isExpanded = Boolean(expandedIds[service.id]);
-            const headingId = 'heading-' + service.id;
-            const collapseId = 'collapse-' + service.id;
+          const btnEl = document.createElement('button');
+          btnEl.type = 'button';
+          btnEl.className = 'accordion-button' + (isExpanded ? '' : ' collapsed');
+          btnEl.setAttribute('data-bs-toggle', 'collapse');
+          btnEl.setAttribute('data-bs-target', '#' + collapseId);
+          btnEl.setAttribute('aria-expanded', String(isExpanded));
+          btnEl.setAttribute('aria-controls', collapseId);
 
-            const itemEl = document.createElement('div');
-            itemEl.className = 'accordion-item' + (isExpanded ? ' is-open' : '');
+          const indexSpan = document.createElement('span');
+          indexSpan.className = 'seva-service-index';
+          indexSpan.textContent = String(displayIndex).padStart(2, '0');
 
-            // Header
-            const headerEl = document.createElement('h3');
-            headerEl.className = 'accordion-header';
-            headerEl.id = headingId;
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'seva-service-title me-2';
+          titleSpan.textContent = service.title;
 
-            const btnEl = document.createElement('button');
-            btnEl.type = 'button';
-            btnEl.className = 'accordion-button' + (isExpanded ? '' : ' collapsed');
-            btnEl.setAttribute('data-bs-toggle', 'collapse');
-            btnEl.setAttribute('data-bs-target', '#' + collapseId);
-            btnEl.setAttribute('aria-expanded', String(isExpanded));
-            btnEl.setAttribute('aria-controls', collapseId);
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'seva-service-meta tabular-nums';
 
-            const indexSpan = document.createElement('span');
-            indexSpan.className = 'seva-service-index';
-            indexSpan.textContent = String(idx + 1).padStart(2, '0');
+          btnEl.appendChild(indexSpan);
+          btnEl.appendChild(titleSpan);
+          btnEl.appendChild(metaSpan);
+          headerEl.appendChild(btnEl);
 
-            const titleSpan = document.createElement('span');
-            titleSpan.className = 'seva-service-title me-2';
-            titleSpan.textContent = service.title;
+          const collapseEl = document.createElement('div');
+          collapseEl.id = collapseId;
+          collapseEl.className = 'accordion-collapse collapse' + (isExpanded ? ' show' : '');
+          collapseEl.setAttribute('aria-labelledby', headingId);
 
-            const metaSpan = document.createElement('span');
-            metaSpan.className = 'seva-service-meta tabular-nums';
+          const bodyEl = document.createElement('div');
+          bodyEl.className = 'accordion-body';
 
-            btnEl.appendChild(indexSpan);
-            btnEl.appendChild(titleSpan);
-            btnEl.appendChild(metaSpan);
-            headerEl.appendChild(btnEl);
+          const progressWrap = document.createElement('div');
+          progressWrap.className = 'seva-progress-track d-none';
+          progressWrap.setAttribute('role', 'progressbar');
+          progressWrap.setAttribute('aria-valuemin', '0');
+          progressWrap.setAttribute('aria-valuemax', '100');
+          progressWrap.setAttribute('aria-label', 'Document checklist progress');
 
-            // Collapse body
-            const collapseEl = document.createElement('div');
-            collapseEl.id = collapseId;
-            collapseEl.className = 'accordion-collapse collapse' + (isExpanded ? ' show' : '');
-            collapseEl.setAttribute('aria-labelledby', headingId);
+          const progressFill = document.createElement('div');
+          progressFill.className = 'seva-progress-fill';
+          progressWrap.appendChild(progressFill);
 
-            const bodyEl = document.createElement('div');
-            bodyEl.className = 'accordion-body';
+          const footerCountEl = document.createElement('span');
+          footerCountEl.className = 'small text-secondary tabular-nums';
 
-            // Progress bar
-            const progressWrap = document.createElement('div');
-            progressWrap.className = 'seva-progress-track no-print d-none';
-            progressWrap.setAttribute('role', 'progressbar');
-            progressWrap.setAttribute('aria-valuemin', '0');
-            progressWrap.setAttribute('aria-valuemax', '100');
-            progressWrap.setAttribute('aria-label', 'Document checklist progress');
-
-            const progressFill = document.createElement('div');
-            progressFill.className = 'seva-progress-fill';
-            progressWrap.appendChild(progressFill);
+          if (hasDocs) {
             bodyEl.appendChild(progressWrap);
 
-            // Footer count element (declared early for checkbox updates)
-            const footerCountEl = document.createElement('span');
-            footerCountEl.className = 'small text-secondary tabular-nums';
-
-            // Main checklist
-            const ul = document.createElement('ul');
-            ul.className = 'seva-doc-list';
-            (service.documents || []).forEach((doc, docIdx) => {
-              const docKey = service.id + '::main::' + docIdx;
-              const {li, checkbox, label} = createServiceRow(
-                doc,
-                docKey,
-                String(docIdx + 1).padStart(2, '0'),
-                docIdx
-              );
-              checkbox.addEventListener('change', () => {
-                checkedItems[docKey] = checkbox.checked;
-                label.classList.toggle('is-checked', checkbox.checked);
-                saveChecked();
-                updateServiceMetaUI(
-                  service,
-                  itemEl,
-                  metaSpan,
-                  footerCountEl,
-                  progressWrap,
-                  progressFill
+            if (docs.length > 0) {
+              const ul = document.createElement('ul');
+              ul.className = 'seva-doc-list';
+              docs.forEach((doc, docIdx) => {
+                const docKey = service.id + '::main::' + docIdx;
+                const {li, checkbox, label} = createServiceRow(
+                  doc,
+                  docKey,
+                  String(docIdx + 1).padStart(2, '0'),
+                  docIdx
                 );
-                updateToolbarState(getFilteredServices());
+                checkbox.addEventListener('change', () => {
+                  checkedItems[docKey] = checkbox.checked;
+                  label.classList.toggle('is-checked', checkbox.checked);
+                  saveChecked();
+                  updateServiceMetaUI(
+                    service,
+                    itemEl,
+                    metaSpan,
+                    footerCountEl,
+                    progressWrap,
+                    progressFill
+                  );
+                  updateToolbarState(getVisibleServices(getFilteredCategories()));
+                });
+                ul.appendChild(li);
               });
-              ul.appendChild(li);
-            });
-            bodyEl.appendChild(ul);
+              bodyEl.appendChild(ul);
+            }
 
-            // SubSections
             if (Array.isArray(service.subSections)) {
               service.subSections.forEach((sub, subIdx) => {
                 const subWrap = document.createElement('div');
@@ -1677,7 +1551,7 @@
                       progressWrap,
                       progressFill
                     );
-                    updateToolbarState(getFilteredServices());
+                    updateToolbarState(getVisibleServices(getFilteredCategories()));
                   });
                   subUl.appendChild(li);
                 });
@@ -1687,76 +1561,174 @@
               });
             }
 
-            // Body footer actions
+            if (service.note) {
+              const noteEl = document.createElement('p');
+              noteEl.className = 'seva-service-note mt-3';
+              noteEl.textContent = service.note;
+              bodyEl.appendChild(noteEl);
+            }
+
             const footerEl = document.createElement('div');
             footerEl.className =
-              'seva-body-footer d-flex flex-wrap align-items-center justify-content-between gap-2 no-print';
+              'seva-body-footer d-flex flex-wrap align-items-center justify-content-between gap-2';
             footerEl.appendChild(footerCountEl);
 
-            const actionsWrap = document.createElement('div');
-            actionsWrap.className = 'd-flex align-items-center gap-2';
-
+            // Copy List button kept hidden for now per request
             const copyBtn = document.createElement('button');
             copyBtn.type = 'button';
             copyBtn.className =
               'btn btn-outline-secondary btn-sm d-none align-items-center gap-2 text-nowrap';
-            const copyDefaultHtml =
-              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy List</span>';
-            const copiedHtml =
-              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Copied</span>';
-            copyBtn.innerHTML = copyDefaultHtml;
-
+            copyBtn.textContent = 'Copy List';
             copyBtn.addEventListener('click', async () => {
               const lines = [service.title + ' — Required Documents:'];
-              (service.documents || []).forEach((d, i) => lines.push(i + 1 + '. ' + d));
+              docs.forEach((d, i) => lines.push(i + 1 + '. ' + d));
               (service.subSections || []).forEach((sub) => {
                 lines.push('', sub.title + ':');
                 (sub.documents || []).forEach((d, i) => lines.push(i + 1 + '. ' + d));
               });
               try {
                 await navigator.clipboard.writeText(lines.join('\n'));
-                copyBtn.innerHTML = copiedHtml;
+                copyBtn.textContent = 'Copied';
                 window.setTimeout(() => {
-                  copyBtn.innerHTML = copyDefaultHtml;
+                  copyBtn.textContent = 'Copy List';
                 }, 1800);
               } catch (e) {
-                // Clipboard unavailable
+                // Ignore clipboard failure
               }
             });
-
-            actionsWrap.appendChild(copyBtn);
-            footerEl.appendChild(actionsWrap);
+            footerEl.appendChild(copyBtn);
             bodyEl.appendChild(footerEl);
+          } else {
+            const noteEl = document.createElement('p');
+            noteEl.className = 'seva-service-note';
+            noteEl.textContent =
+              service.note || 'Please contact AR Enterprises for the document checklist.';
+            bodyEl.appendChild(noteEl);
+          }
 
-            collapseEl.appendChild(bodyEl);
-            itemEl.appendChild(headerEl);
-            itemEl.appendChild(collapseEl);
-            accordionEl.appendChild(itemEl);
+          collapseEl.appendChild(bodyEl);
+          itemEl.appendChild(headerEl);
+          itemEl.appendChild(collapseEl);
 
-            // Sync Bootstrap collapse events with state
-            collapseEl.addEventListener('shown.bs.collapse', () => {
-              expandedIds[service.id] = true;
-              itemEl.classList.add('is-open');
-              updateToolbarState(getFilteredServices());
+          collapseEl.addEventListener('shown.bs.collapse', () => {
+            expandedIds[service.id] = true;
+            itemEl.classList.add('is-open');
+            updateToolbarState(getVisibleServices(getFilteredCategories()));
+          });
+          collapseEl.addEventListener('hidden.bs.collapse', () => {
+            expandedIds[service.id] = false;
+            itemEl.classList.remove('is-open');
+            updateToolbarState(getVisibleServices(getFilteredCategories()));
+          });
+
+          updateServiceMetaUI(
+            service,
+            itemEl,
+            metaSpan,
+            hasDocs ? footerCountEl : null,
+            hasDocs ? progressWrap : null,
+            hasDocs ? progressFill : null
+          );
+
+          return itemEl;
+        }
+
+        function renderServices() {
+          const filteredCats = getFilteredCategories();
+          const visibleServices = getVisibleServices(filteredCats);
+          updateToolbarState(visibleServices);
+          containerEl.innerHTML = '';
+
+          if (filteredCats.length === 0) {
+            emptyStateEl.classList.remove('d-none');
+            emptyStateMsg.textContent =
+              'No service or document matched "' +
+              searchQuery.trim() +
+              '". Try searching for Aadhaar, Voter ID Card, Domicile, or RTO.';
+            return;
+          }
+
+          emptyStateEl.classList.add('d-none');
+
+          let runningIndex = 0;
+          filteredCats.forEach((cat) => {
+            const groupEl = document.createElement('div');
+            groupEl.id = 'cat-' + cat.id;
+
+            const headingWrap = document.createElement('div');
+            headingWrap.className =
+              'seva-category-heading d-flex flex-wrap align-items-baseline justify-content-between gap-2';
+
+            const titleWrap = document.createElement('div');
+            const h3 = document.createElement('h3');
+            h3.className = 'h5 mb-1';
+            h3.textContent = cat.title;
+            titleWrap.appendChild(h3);
+
+            if (cat.description) {
+              const desc = document.createElement('p');
+              desc.className = 'small text-secondary mb-0';
+              desc.textContent = cat.description;
+              titleWrap.appendChild(desc);
+            }
+
+            const countMeta = document.createElement('span');
+            countMeta.className = 'seva-meta-strip tabular-nums';
+            countMeta.textContent =
+              cat.services.length + (cat.services.length === 1 ? ' service' : ' services');
+
+            headingWrap.appendChild(titleWrap);
+            headingWrap.appendChild(countMeta);
+            groupEl.appendChild(headingWrap);
+
+            const accordionEl = document.createElement('div');
+            accordionEl.className = 'accordion seva-accordion';
+            accordionEl.id = 'accordion-' + cat.id;
+
+            cat.services.forEach((service) => {
+              runningIndex += 1;
+              accordionEl.appendChild(renderServiceItem(service, runningIndex));
             });
-            collapseEl.addEventListener('hidden.bs.collapse', () => {
-              expandedIds[service.id] = false;
-              itemEl.classList.remove('is-open');
-              updateToolbarState(getFilteredServices());
-            });
 
-            updateServiceMetaUI(
-              service,
-              itemEl,
-              metaSpan,
-              footerCountEl,
-              progressWrap,
-              progressFill
-            );
+            groupEl.appendChild(accordionEl);
+            containerEl.appendChild(groupEl);
           });
         }
 
-        // Toolbar handlers
+        async function loadData() {
+          loadingStateEl.classList.remove('d-none');
+          errorStateEl.classList.add('d-none');
+          emptyStateEl.classList.add('d-none');
+          containerEl.innerHTML = '';
+
+          try {
+            const res = await fetch('./data.json', {cache: 'no-store'});
+            if (!res.ok) {
+              throw new Error('Could not load data.json (HTTP ' + res.status + ').');
+            }
+            appData = await res.json();
+            categories = normalizeCategories(appData);
+            allServices = categories.flatMap((c) => c.services || []);
+
+            if (allServices.length > 0 && Object.keys(expandedIds).length === 0) {
+              expandedIds[allServices[0].id] = true;
+            }
+
+            loadingStateEl.classList.add('d-none');
+            populateShopInfo();
+            renderTabs();
+            renderServices();
+          } catch (err) {
+            loadingStateEl.classList.add('d-none');
+            errorStateEl.classList.remove('d-none');
+            errorStateMsg.textContent =
+              (err && err.message ? err.message + ' ' : '') +
+              'Make sure data.json is placed in the same folder as index.html.';
+            countLabel.textContent = 'Unavailable';
+          }
+        }
+
+        // Handlers
         searchInput.addEventListener('input', (e) => {
           searchQuery = e.target.value;
           renderServices();
@@ -1771,16 +1743,18 @@
 
         emptyClearBtn.addEventListener('click', () => {
           searchQuery = '';
+          activeCategory = 'all';
           searchInput.value = '';
+          renderTabs();
           renderServices();
           searchInput.focus();
         });
 
         expandAllBtn.addEventListener('click', () => {
-          const filtered = getFilteredServices();
+          const visibleServices = getVisibleServices(getFilteredCategories());
           const allExpanded =
-            filtered.length > 0 && filtered.every((s) => Boolean(expandedIds[s.id]));
-          filtered.forEach((s) => {
+            visibleServices.length > 0 && visibleServices.every((s) => Boolean(expandedIds[s.id]));
+          visibleServices.forEach((s) => {
             expandedIds[s.id] = !allExpanded;
           });
           renderServices();
@@ -1792,20 +1766,18 @@
           renderServices();
         });
 
-        // Scroll-to-top visibility
+        retryLoadBtn.addEventListener('click', () => {
+          void loadData();
+        });
+
         window.addEventListener(
           'scroll',
           () => {
-            if (window.scrollY > 360) {
-              scrollTopBtn.classList.add('is-visible');
-            } else {
-              scrollTopBtn.classList.remove('is-visible');
-            }
+            scrollTopBtn.classList.toggle('is-visible', window.scrollY > 360);
           },
           {passive: true}
         );
 
-        // Scroll reveal for Visit & Guidelines
         const revealEls = document.querySelectorAll('.reveal-on-scroll');
         if ('IntersectionObserver' in window) {
           const observer = new IntersectionObserver(
@@ -1824,7 +1796,7 @@
           revealEls.forEach((el) => el.classList.add('is-visible'));
         }
 
-        renderServices();
+        void loadData();
       })();
     </script>
   </body>
