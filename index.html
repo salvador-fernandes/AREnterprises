@@ -318,17 +318,18 @@
         padding-bottom: 3.5rem;
       }
 
-      .seva-hero-title {
-        font-size: clamp(2.15rem, 4vw, 3.35rem);
-        font-weight: 700;
-        line-height: 1.1;
-        max-width: 18ch;
+      .seva-hero-main-logo {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        height: auto;
       }
 
       .seva-hero-lead {
         color: var(--seva-ink-muted);
-        font-size: 1.05rem;
-        max-width: 56ch;
+        font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+        line-height: 1.55;
+        max-width: 52ch;
       }
 
       .seva-meta-strip {
@@ -851,11 +852,12 @@
         <div class="container seva-container">
           <div class="row align-items-center g-4">
             <div class="col-lg-7">
-              <h1 class="seva-hero-title headline-balance mb-3 animate-fade-up">
-                Required document checklists for every service.
-              </h1>
+              <div class="mb-3 animate-fade-up">
+                <h1 class="visually-hidden">AR Enterprises</h1>
+                <img id="hero-logo" class="seva-hero-main-logo" alt="AR Enterprises" src="" />
+              </div>
               <p class="seva-hero-lead mb-4 animate-fade-up animate-delay-1" id="hero-tagline">
-                Required document checklists for certificates, identity cards, utility connections, corrections, RTO work, and welfare applications.
+                Your complete document checklist for every service — from certificates, identity cards, and corrections to RTO work, utility connections, and welfare schemes.
               </p>
 
               <div class="d-flex flex-wrap align-items-center gap-3 animate-fade-up animate-delay-2">
@@ -876,7 +878,7 @@
                     <div class="seva-stat-label">Available Services</div>
                   </div>
                   <div class="seva-hero-logo-swatch" aria-hidden="true">
-                    <img id="hero-logo" alt="" src="" />
+                    <img id="hero-card-logo" alt="" src="" />
                   </div>
                 </div>
 
@@ -1126,13 +1128,19 @@
           navLogo.style.display = 'block';
         }
 
-        // 3. Hero Swatch Logo SVG (white logo on #a27f6b badge mirroring the exact original image)
-        const heroSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="#ffffff">${fullLogoContent}</svg>`;
-        const heroDataUrl = 'data:image/svg+xml,' + encodeURIComponent(heroSvg);
-
+        // 3. Large Hero Logo SVG (same warm bronze logo rendered prominently in the hero)
         const heroLogo = document.getElementById('hero-logo');
         if (heroLogo) {
-          heroLogo.src = heroDataUrl;
+          heroLogo.src = navDataUrl;
+        }
+
+        // 4. Miniature Hero Card Swatch Logo SVG (white logo on #a27f6b badge)
+        const heroCardSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="#ffffff">${fullLogoContent}</svg>`;
+        const heroCardDataUrl = 'data:image/svg+xml,' + encodeURIComponent(heroCardSvg);
+
+        const heroCardLogo = document.getElementById('hero-card-logo');
+        if (heroCardLogo) {
+          heroCardLogo.src = heroCardDataUrl;
         }
       });
     </script>

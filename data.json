@@ -1,7 +1,7 @@
 {
   "shop": {
     "name": "AR Enterprises",
-    "tagline": "Required document checklists for certificates, identity cards, utility connections, corrections, RTO work, and welfare applications.",
+    "tagline": "Your complete document checklist for every service — from certificates, identity cards, and corrections to RTO work, utility connections, and welfare schemes.",
     "hours": "Monday – Saturday, 9:30 AM – 6:30 PM",
     "notice": "Documents can be shared in clear digital format (scan or photo of the original) or brought in person."
   },
@@ -98,11 +98,19 @@
           ]
         },
         {
-          "id": "aadhaar-card",
-          "title": "Aadhaar Card",
+          "id": "aadhaar-card-name-correction",
+          "title": "Aadhaar Card Name Correction",
           "documents": [
-            "Address Update",
-            "Name Correction"
+            "Aadhaar Card",
+            "Birth Certificate or Passport"
+          ]
+        },
+        {
+          "id": "aadhaar-card-address-updation",
+          "title": "Aadhaar Card Address Updation",
+          "documents": [
+            "Aadhaar Card",
+            "Correct Address to be Updated"
           ]
         },
         {
@@ -419,9 +427,64 @@
       ]
     },
     {
-      "id": "utilities-rto-insurance",
-      "title": "Utilities, RTO & Insurance",
-      "description": "Electricity, water, and sewerage connections, Regional Transport Office services, and insurance policies.",
+      "id": "rto-services",
+      "title": "RTO Services",
+      "description": "Regional Transport Office permits, driving licences, authorizations, updates, and challan payments.",
+      "services": [
+        {
+          "id": "rto-permit",
+          "title": "Permit",
+          "documents": [],
+          "note": "Required documents depend on the vehicle class and permit type. Please contact AR Enterprises for the exact checklist."
+        },
+        {
+          "id": "rto-driving-licence-renewal",
+          "title": "Driving Licence Renewal",
+          "documents": [],
+          "note": "Please contact AR Enterprises with your existing driving licence details for the exact document checklist."
+        },
+        {
+          "id": "rto-learners-licence",
+          "title": "Learner's Licence",
+          "documents": [],
+          "note": "Please contact AR Enterprises for age, identity, and address proof requirements."
+        },
+        {
+          "id": "rto-authorization",
+          "title": "Authorization",
+          "documents": [],
+          "note": "Please contact AR Enterprises with your vehicle and permit details for the exact checklist."
+        },
+        {
+          "id": "rto-transfer-temporary-permit",
+          "title": "Transfer / Temporary Permit (TP)",
+          "documents": [],
+          "note": "Please contact AR Enterprises with your existing permit and vehicle documents for the exact checklist."
+        },
+        {
+          "id": "rto-mobile-number-update",
+          "title": "Mobile Number Update",
+          "documents": [],
+          "note": "Please contact AR Enterprises with your active mobile number and licence / vehicle details."
+        },
+        {
+          "id": "rto-name-correction-licence",
+          "title": "Name Correction on Licence",
+          "documents": [],
+          "note": "Please contact AR Enterprises with your existing driving licence and supporting identity proof."
+        },
+        {
+          "id": "rto-challan-payment",
+          "title": "Challan Payment",
+          "documents": [],
+          "note": "Please contact AR Enterprises with your vehicle number or challan number to check and pay pending challans."
+        }
+      ]
+    },
+    {
+      "id": "utilities-insurance",
+      "title": "Utilities & Insurance",
+      "description": "Electricity, water, and sewerage connections, and insurance policies.",
       "services": [
         {
           "id": "electricity-connection",
@@ -460,20 +523,6 @@
             "Voter ID Card",
             "House Tax Receipt",
             "Recent Water Bill"
-          ]
-        },
-        {
-          "id": "rto-services",
-          "title": "Regional Transport Office (RTO) Services",
-          "documents": [
-            "Permit",
-            "Driving Licence Renewal",
-            "Learner's Licence",
-            "Authorization",
-            "Transfer / Temporary Permit (TP)",
-            "Mobile Number Update",
-            "Name Correction on Licence",
-            "Challan Payment"
           ]
         },
         {
